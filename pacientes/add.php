@@ -71,6 +71,7 @@ if (($_POST['confirm'] ?? '') == 1) {
 <title><?= TITLE . $title ?></title>
 
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="icon" type="image/png" href="../img/favicon.png">
 
 <style>
 body {
