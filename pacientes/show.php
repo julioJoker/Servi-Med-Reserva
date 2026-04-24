@@ -35,6 +35,14 @@
 
     $title = 'Pacientes';
 
+    $sexos = [
+        1 => 'Femenino',
+        2 => 'Masculino',
+        3 => 'Transgénero',
+        4 => 'Agénero',
+        5 => 'Otro'
+    ];
+
 ?>
 <?php if(isset($_SESSION['autenticado'])): ?>
 
@@ -47,7 +55,7 @@
     <title><?php echo TITLE . $title ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-uWxY/CJNBR+1zjPWmfnSnVxwRheevXITnMqoEIeG1LJrdI0GlVs/9cVSyPYXdcSF" crossorigin="anonymous">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-kQtW33rZJAHjgefvhyyzcGF3C5TFyBQBA13V1RKPf4uH+bwyzQxZ6CmMZHmNBEfJ" crossorigin="anonymous"></script>
-    
+    <link rel="icon" type="image/png" href="../img/favicon.png">
 </head>
 <style>
     /* ===== FONDO ===== */
@@ -252,7 +260,10 @@
                             <td><?= (new DateTime($paciente['fecha_nacimiento']))->format('d-m-Y'); ?></td>
                         </tr>
                         <tr><th>Edad:</th><td><?= $paciente['edad']; ?></td></tr>
-                        <tr><th>Sexo:</th><td><?= $paciente['sexo']; ?></td></tr>
+                        <tr>
+                            <th>Sexo:</th>
+                            <td><?= $paciente['sexo'] ?? 'No especificado' ?></td>
+                        </tr>
 
                         <tr>
                             <th>Telefonos:</th>
@@ -287,7 +298,7 @@
                             <a href="<?= EDIT_PACIENTE . $id ?>" class="btn btn-outline-success">Editar</a>
                         <?php endif; ?>
 
-                        <a href="<?= ADD_TEL_PAC . $id; ?>" class="btn btn-outline-secondary">Teléfono</a>
+                        <a href="<?= ADD_TEL_PAC . $id; ?>" class="btn btn-outline-secondary">Telefono</a>
                         <a href="<?= ADD_RESERVA . $id ?>" class="btn btn-outline-primary">Reservar</a>
                         <a href="<?= PACIENTES; ?>" class="btn btn-outline-dark">Volver</a>
                         <a href="<?= ADD_FICHAPACIEN ?>?paciente=<?= $id ?>" class="btn btn-outline-dark">Agregar Ficha</a>
