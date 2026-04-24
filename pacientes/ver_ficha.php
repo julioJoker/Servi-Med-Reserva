@@ -45,10 +45,35 @@ if (empty($fichas)) {
         </div>
 
         <div class="card-body">
+            <?php
+                function calcularIMC($peso, $altura)
+                {
+                    if ($peso <= 0 || $altura <= 0) return null;
+                    return $peso / ($altura * $altura);
+                }
+
+                function rangoIMC($imc)
+                {
+                    if ($imc < 18.5) return ['Bajo peso', 'text-primary'];
+                    if ($imc < 25) return ['Normal', 'text-success'];
+                    if ($imc < 30) return ['Sobrepeso', 'text-warning'];
+                    return ['Obesidad', 'text-danger'];
+                }
+            ?>
 
             <?php foreach ($fichas as $ficha): ?>
 
                 <div class="border rounded p-3 mb-3 bg-white">
+                    <?php
+                        $peso = $ficha['peso'] ?? 0;
+                        $altura = $ficha['altura'] ?? 0;
+
+                        $imc = calcularIMC($peso, $altura);
+
+                        if ($imc) {
+                            list($estado, $color) = rangoIMC($imc);
+                        }
+                    ?>
 
                     <!-- PROFESIONAL -->
                     <h5 class="text-primary mb-3">
@@ -62,6 +87,21 @@ if (empty($fichas)) {
 
                         <!-- DATOS PACIENTE -->
                         <div class="col-md-6">
+                            <p>
+                                <i class="bi bi-calculator"></i>
+                                <strong>IMC:</strong>
+                                <?= $imc ? number_format($imc, 2) : '-' ?>
+                            </p>
+
+                            <?php if ($imc): ?>
+                            <p>
+                                <i class="bi bi-clipboard2-pulse"></i>
+                                <strong>Estado:</strong>
+                                <span class="<?= $color ?>">
+                                    <?= $estado ?>
+                                </span>
+                            </p>
+                            <?php endif; ?>
 
                             <p>
                                 <i class="bi bi-person"></i>

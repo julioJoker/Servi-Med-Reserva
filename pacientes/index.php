@@ -139,7 +139,7 @@
                             type="text" 
                             name="buscar" 
                             class="form-control" 
-                            placeholder="🔍 Buscar por nombre o RUT..."
+                            placeholder=" Buscar por nombre o RUT..."
                             value="<?= $_GET['buscar'] ?? '' ?>"
                         >
 
@@ -149,7 +149,7 @@
 
                         <?php if (!empty($_GET['buscar'])): ?>
                             <a href="index.php" class="btn btn-outline-secondary">
-                                ❌ Limpiar
+                                 Limpiar
                             </a>
                         <?php endif; ?>
 

@@ -90,7 +90,7 @@
                     </tr>
 
                     <tr>
-                        <th>Fecha Creación:</th>
+                        <th>Fecha Creacion:</th>
                         <td>
                             <?php
                                 $creado = new DateTime($reserva['created_at']);

@@ -246,16 +246,16 @@
                         <tr><th>RUT:</th><td><?= $paciente['rut']; ?></td></tr>
                         <tr><th>Nombre:</th><td><?= $paciente['nombre']; ?></td></tr>
                         <tr><th>Email:</th><td><?= $paciente['email']; ?></td></tr>
-                        <tr><th>Dirección:</th><td><?= $paciente['direccion']; ?></td></tr>
+                        <tr><th>Direccion:</th><td><?= $paciente['direccion']; ?></td></tr>
                         <tr>
                             <th>Fecha Nacimiento:</th>
                             <td><?= (new DateTime($paciente['fecha_nacimiento']))->format('d-m-Y'); ?></td>
                         </tr>
-                        <tr><th>Edad:</th><td><?= $paciente['edad']; ?> años</td></tr>
+                        <tr><th>Edad:</th><td><?= $paciente['edad']; ?></td></tr>
                         <tr><th>Sexo:</th><td><?= $paciente['sexo']; ?></td></tr>
 
                         <tr>
-                            <th>Teléfonos:</th>
+                            <th>Telefonos:</th>
                             <td>
                                 <?php if ($telefonos): ?>
                                     <?php foreach($telefonos as $telefono): ?>
@@ -266,7 +266,7 @@
                                         </div>
                                     <?php endforeach; ?>
                                 <?php else: ?>
-                                    <span class="text-muted">Sin teléfono</span>
+                                    <span class="text-muted">Sin telefono</span>
                                 <?php endif; ?>
                             </td>
                         </tr>
@@ -314,7 +314,7 @@
                         <table class="table table-hover align-middle">
                             <thead>
                                 <tr>
-                                    <th>Creación</th>
+                                    <th>Creacion</th>
                                     <th>Especialidad</th>
                                     <th>Fecha</th>
                                     <th>Horario</th>
@@ -356,7 +356,7 @@
                         <table class="table table-hover align-middle">
                             <thead>
                                 <tr>
-                                    <th>Creación</th>
+                                    <th>Creacion</th>
                                     <th>Profesional</th>
                                     <th>Especialidad</th>
                                     <th>Acciones</th>

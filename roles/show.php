@@ -1,82 +1,128 @@
 <?php
-    #instrucciones que nos permiten ver errores en tiempos de ejecucion
-    error_reporting(E_ALL);
-    ini_set('display_errors', '1');
-    #llamada al archivo que contiene las rutas del sistema
-    require('../class/rutas.php');
-    require('../class/config.php');
-    require('../class/session.php');
-    require('../class/rolModel.php');
+error_reporting(E_ALL);
+ini_set('display_errors', '1');
 
-    $session = new Session;
+require('../class/rutas.php');
+require('../class/config.php');
+require('../class/session.php');
+require('../class/rolModel.php');
 
-    if (isset($_GET['rol'])) {
-         $id = (int) $_GET['rol'];
+$session = new Session();
 
-        $rol = new RolModel;
-        #verificar que hay un rol con el id del rol enviado desde index
-        $rol = $rol->getRolId($id);
-    }
+if (!isset($_SESSION['autenticado']) || $_SESSION['usuario_rol'] !== 'Administrador') {
+    header('Location: ' . LOGIN);
+    exit;
+}
 
+$id = filter_input(INPUT_GET, 'rol', FILTER_VALIDATE_INT);
 
-    $title = 'Rol';
+$rol = null;
 
+if ($id) {
+    $rolModel = new RolModel();
+    $rol = $rolModel->getRolId($id);
+}
+
+$title = 'Rol';
 ?>
-<?php if(isset($_SESSION['autenticado']) && $_SESSION['usuario_rol'] == 'Administrador'): ?>
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo TITLE . $title ?></title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-uWxY/CJNBR+1zjPWmfnSnVxwRheevXITnMqoEIeG1LJrdI0GlVs/9cVSyPYXdcSF" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-kQtW33rZJAHjgefvhyyzcGF3C5TFyBQBA13V1RKPf4uH+bwyzQxZ6CmMZHmNBEfJ" crossorigin="anonymous"></script>
+    <title><?= TITLE . $title ?></title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../js/funciones.js"></script>
+
+    <!-- 🔧 AJUSTE IMPORTANTE PARA QUE NO LO TAPE EL HEADER -->
+    <style>
+        body {
+            padding-top: 80px; /* 👈 clave para bajar contenido */
+            background-color: #f8f9fa;
+        }
+
+        .content-box {
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .page-title {
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+    </style>
 </head>
+
 <body>
-    <header>
-        <!-- llamada a archivo de menu -->
-        <?php include('../partials/menu.php'); ?>
-    </header>
-    <div class="container-fluid">
-        <div class="col-md-6 offset-md-3">
-            <h4><?php echo $title ?> </h4>
 
-            <?php include('../partials/mensajes.php'); ?>
+<header>
+    <?php include('../partials/menu.php'); ?>
+</header>
 
-            <?php if(!empty($rol)): ?>
-                <table class="table table-hover">
-                   <tr>
-                       <th>Id:</th>
-                       <td><?php echo $rol['id']; ?></td>
-                   </tr>
-                   <tr>
-                       <th>Rol:</th>
-                       <td><?php echo $rol['nombre']; ?></td>
-                   </tr>
-                </table>
-                <p>
-                    <a href="<?php echo EDIT_ROL . $id ?>" class="btn btn-outline-success">Editar</a>
-                    <a href="<?php echo ROLES; ?>" class="btn btn-outline-primary">Volver</a>
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
 
-                    <form name="form" action="<?php echo DEL_ROL; ?>" method="post">
-                        <input type="hidden" name="rol" value="<?php echo $id?>">
-                        <input type="hidden" name="confirm" value="1">
-                        <button type="button" onclick="eliminarRol();" class="btn btn-outline-warning">Eliminar</button>
-                    </form>
-                </p>
-            <?php else: ?>
-                <p class="text-info">No hay datos</p>
-            <?php endif; ?>
+            <div class="content-box">
+
+                <h4 class="page-title"><?= $title ?></h4>
+
+                <?php include('../partials/mensajes.php'); ?>
+
+                <?php if (!empty($rol)): ?>
+
+                    <table class="table table-striped table-hover">
+                        <tr>
+                            <th style="width: 120px;">ID</th>
+                            <td><?= $rol['id'] ?></td>
+                        </tr>
+                        <tr>
+                            <th>Rol</th>
+                            <td><?= htmlspecialchars($rol['nombre']) ?></td>
+                        </tr>
+                    </table>
+
+                    <div class="d-flex gap-2 mt-3">
+
+                        <a href="<?= EDIT_ROL . $id ?>" class="btn btn-success btn-sm">
+                            Editar
+                        </a>
+
+                        <a href="<?= ROLES ?>" class="btn btn-primary btn-sm">
+                            Volver
+                        </a>
+
+                        <form name="form" action="<?= DEL_ROL ?>" method="post">
+                            <input type="hidden" name="rol" value="<?= $id ?>">
+                            <input type="hidden" name="confirm" value="1">
+
+                            <button type="button"
+                                    onclick="eliminarRol();"
+                                    class="btn btn-warning btn-sm">
+                                Eliminar
+                            </button>
+                        </form>
+
+                    </div>
+
+                <?php else: ?>
+
+                    <div class="alert alert-info">
+                        No hay datos disponibles
+                    </div>
+
+                <?php endif; ?>
+
+            </div>
+
         </div>
-
     </div>
+</div>
 
 </body>
 </html>
-<?php else: ?>
-    <?php
-        header('Location: ' . LOGIN);
-    ?>
-<?php endif; ?>

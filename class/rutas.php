@@ -1,6 +1,6 @@
 <?php
 #define rutas a traves constantes
-define('BASE_URL','http://localhost/servimedreserva/');
+define('BASE_URL','http://localhost/servi-Med-Reserva/');
 define('PARAM', false);
 
 #definicion de rutas de roles

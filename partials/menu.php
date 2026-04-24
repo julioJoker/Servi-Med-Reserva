@@ -178,7 +178,7 @@
             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
 
                 <li class="nav-item">
-                    <a class="nav-link active" href="<?= RESERVAS ?>">Inicio</a>
+                    <a class="nav-link active" href="<?= RESERVAS ?>">Reservas</a>
                 </li>
 
                 <?php if(isset($_SESSION['autenticado']) && 

@@ -178,7 +178,7 @@ body{
             </tr>
 
             <tr>
-                <th>Creación</th>
+                <th>Creacion</th>
                 <td>
                     <?php
                         echo (new DateTime($reserva['created_at']))

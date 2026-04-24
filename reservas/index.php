@@ -143,7 +143,7 @@
             font-size: 13px;
         }
 
-        .table td:nth-of-type(1)::before { content: "Creación"; }
+        .table td:nth-of-type(1)::before { content: "Creacion"; }
         .table td:nth-of-type(2)::before { content: "Profesional"; }
         .table td:nth-of-type(3)::before { content: "Especialidad"; }
         .table td:nth-of-type(4)::before { content: "Fecha"; }
