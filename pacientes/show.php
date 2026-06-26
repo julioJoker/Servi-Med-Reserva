@@ -254,7 +254,6 @@
                         <tr><th>RUT:</th><td><?= $paciente['rut']; ?></td></tr>
                         <tr><th>Nombre:</th><td><?= $paciente['nombre']; ?></td></tr>
                         <tr><th>Email:</th><td><?= $paciente['email']; ?></td></tr>
-                        <tr><th>Direccion:</th><td><?= $paciente['direccion']; ?></td></tr>
                         <tr>
                             <th>Fecha Nacimiento:</th>
                             <td><?= (new DateTime($paciente['fecha_nacimiento']))->format('d-m-Y'); ?></td>

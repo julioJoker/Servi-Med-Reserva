@@ -1,6 +1,7 @@
 <?php
 #define rutas a traves constantes
-define('BASE_URL','http://localhost/servi-Med-Reserva/');
+define('BASE_URL','http://localhost/servimed/servi-Med-Reserva/');
+//servimed/servi-Med-Reserva
 //define('BASE_URL','http://servimedreserva.com/');
 define('PARAM', false);
 

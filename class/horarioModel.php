@@ -65,16 +65,34 @@ class HorarioModel extends Model
 
         return $hor->rowCount(); // opcional
     }
+    
+
+    // public function tieneReservas($id){
+    //     $sql = "SELECT COUNT(*) as total FROM reservas WHERE horario_id = ?";
+    //     $stmt = $this->_db->prepare($sql);
+    //     $stmt->bindParam(1, $id);
+    //     $stmt->execute();
+
+    //     $result = $stmt->fetch();
+    //     return $result['total'] > 0;
+    // }
+
 
     public function tieneReservas($id){
-        $sql = "SELECT COUNT(*) as total FROM reservas WHERE horario_id = ?";
+
+        $sql = "SELECT COUNT(*) AS total
+                FROM reservas
+                WHERE horario_id = ?
+                AND fecha >= CURDATE()
+                AND activo = 1";
+
         $stmt = $this->_db->prepare($sql);
-        $stmt->bindParam(1, $id);
+        $stmt->bindParam(1, $id, PDO::PARAM_INT);
         $stmt->execute();
 
-        $result = $stmt->fetch();
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+
         return $result['total'] > 0;
     }
-
 }
 

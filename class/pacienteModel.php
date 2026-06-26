@@ -33,47 +33,47 @@ class PacienteModel extends Model
         return $pac->fetch();
     }
 
-public function addPaciente($rut, $nombre, $email, $fecha_nacimiento, $fonasa, $sexo, $direccion)
-{
-    $sql = "INSERT INTO pacientes 
-        (rut, nombre, email, direccion, fecha_nacimiento, fonasa, sexo, created_at, updated_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, NOW(), NOW())";
+    public function addPaciente($rut, $nombre, $email, $fecha_nacimiento, $fonasa, $sexo, $direccion)
+    {
+        $sql = "INSERT INTO pacientes 
+            (rut, nombre, email, direccion, fecha_nacimiento, fonasa, sexo, created_at, updated_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, NOW(), NOW())";
 
-    $pac = $this->_db->prepare($sql);
+        $pac = $this->_db->prepare($sql);
 
-    $pac->bindParam(1, $rut);
-    $pac->bindParam(2, $nombre);
-    $pac->bindParam(3, $email);
-    $pac->bindParam(4, $direccion);
-    $pac->bindParam(5, $fecha_nacimiento);
-    $pac->bindParam(6, $fonasa);
-    $pac->bindParam(7, $sexo);
+        $pac->bindParam(1, $rut);
+        $pac->bindParam(2, $nombre);
+        $pac->bindParam(3, $email);
+        $pac->bindParam(4, $direccion);
+        $pac->bindParam(5, $fecha_nacimiento);
+        $pac->bindParam(6, $fonasa);
+        $pac->bindParam(7, $sexo);
 
-    $pac->execute();
+        $pac->execute();
 
-    return $pac->rowCount();
-}
+        return $pac->rowCount();
+    }
 
-//     public function addPaciente($rut, $nombre, $email, $fecha_nacimiento, $fonasa, $sexo, $direccion)
-// {
-//     $pac = $this->_db->prepare("
-//         INSERT INTO pacientes
-//         (rut, nombre, email, direccion, fecha_nacimiento, fonasa, sexo, created_at, updated_at)
-//         VALUES (?, ?, ?, ?, ?, ?, ?, now(), now())
-//     ");
+    //     public function addPaciente($rut, $nombre, $email, $fecha_nacimiento, $fonasa, $sexo, $direccion)
+    // {
+    //     $pac = $this->_db->prepare("
+    //         INSERT INTO pacientes
+    //         (rut, nombre, email, direccion, fecha_nacimiento, fonasa, sexo, created_at, updated_at)
+    //         VALUES (?, ?, ?, ?, ?, ?, ?, now(), now())
+    //     ");
 
-//     $pac->bindParam(1, $rut);
-//     $pac->bindParam(2, $nombre);
-//     $pac->bindParam(3, $email);
-//     $pac->bindParam(4, $direccion);
-//     $pac->bindParam(5, $fecha_nacimiento);
-//     $pac->bindParam(6, $fonasa);
-//     $pac->bindParam(7, $sexo);
+    //     $pac->bindParam(1, $rut);
+    //     $pac->bindParam(2, $nombre);
+    //     $pac->bindParam(3, $email);
+    //     $pac->bindParam(4, $direccion);
+    //     $pac->bindParam(5, $fecha_nacimiento);
+    //     $pac->bindParam(6, $fonasa);
+    //     $pac->bindParam(7, $sexo);
 
-//     $pac->execute();
+    //     $pac->execute();
 
-//     return $pac->rowCount();
-// }
+    //     return $pac->rowCount();
+    // }
 
     public function editPaciente($id, $nombre,$sexo, $email, $direccion,$fonasa)
     {
@@ -135,4 +135,37 @@ public function addPaciente($rut, $nombre, $email, $fecha_nacimiento, $fonasa, $
 
         return $sql->fetchAll();
     }
+public function eliminar($id)
+{
+
+    // revisar reservas
+    $sql = "SELECT COUNT(*) FROM reservas WHERE paciente_id = :id";
+    $stmt = $this->_db->prepare($sql);
+    $stmt->bindParam(':id', $id);
+    $stmt->execute();
+
+    if ($stmt->fetchColumn() > 0) {
+        return false;
+    }
+
+
+    // revisar ficha paciente
+    $sql = "SELECT COUNT(*) FROM ficha_paciente WHERE paciente_id = :id";
+    $stmt = $this->_db->prepare($sql);
+    $stmt->bindParam(':id', $id);
+    $stmt->execute();
+
+    if ($stmt->fetchColumn() > 0) {
+        return false;
+    }
+
+
+    // eliminar paciente
+    $sql = "DELETE FROM pacientes WHERE id = :id";
+
+    $stmt = $this->_db->prepare($sql);
+    $stmt->bindParam(':id', $id);
+
+    return $stmt->execute();
+}
 }

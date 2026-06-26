@@ -31,9 +31,9 @@ if (($_POST['confirm'] ?? '') == 1) {
         $msg = 'Seleccione el sexo del paciente';
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $msg = 'Ingrese un correo válido';
-    } elseif (!$direccion) {
-        $msg = 'Ingrese la dirección del paciente';
-    } elseif (!$fecha_nacimiento) {
+    // } elseif (!$direccion) {
+    //     $msg = 'Ingrese la dirección del paciente';
+    // } elseif (!$fecha_nacimiento) {
         $msg = 'Ingrese la fecha de nacimiento';
     } elseif (!$fonasa) {
         $msg = 'Seleccione la previsión del paciente';
@@ -181,10 +181,6 @@ h4 {
                             <input type="email" name="email" value="<?= htmlspecialchars($email) ?>" class="form-control" required>
                         </div>
 
-                        <div class="col-12 mb-3">
-                            <label>Dirección *</label>
-                            <input type="text" name="direccion" value="<?= htmlspecialchars($direccion) ?>" class="form-control" required>
-                        </div>
 
                         <div class="col-12 col-md-6 mb-3">
                             <label>Fecha de nacimiento *</label>
